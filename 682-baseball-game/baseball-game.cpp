@@ -1,26 +1,31 @@
 class Solution {
 public:
     int calPoints(vector<string>& operations) {
-        vector<int> record;
-        
-        for (const string& op : operations) {
-            if (op == "+") {
-                int n = record.size();
-                record.push_back(record[n - 1] + record[n - 2]);
-            } else if (op == "D") {
-                record.push_back(2 * record.back());
-            } else if (op == "C") {
-                record.pop_back();
-            } else {
-                record.push_back(stoi(op));
+        vector<int> v;
+
+        for (int i = 0; i < operations.size(); i++) {
+            if (operations[i] == "+") {
+                int a = v[v.size() - 1];
+                int b = v[v.size() - 2];
+                v.push_back(a + b);
+            }
+            else if (operations[i] == "D") {
+                v.push_back(v.back() * 2);
+            }
+            else if (operations[i] == "C") {
+                v.pop_back();
+            }
+            else {
+                v.push_back(stoi(operations[i]));
             }
         }
-        
-        int totalSum = 0;
-        for (int score : record) {
-            totalSum += score;
+
+        int sum = 0;
+
+        for (int i = 0; i < v.size(); i++) {
+            sum = sum + v[i];
         }
-        
-        return totalSum;
+
+        return sum;
     }
 };
